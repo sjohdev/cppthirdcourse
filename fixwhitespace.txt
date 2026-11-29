@@ -1,8 +1,19 @@
 #How to fix invalid-whitespace 
 #compilation error from Coursera code: 
+
+Gedit: 
+1. Open gedit
+2. create a new file and paste the Coursera code
+3. select one whitespace, click on the list-menu and select "find and replace"
+4. select "Replace with" and push space
+5. click "Replace all"
+6. save file
+7. compile and run!
+
+VSCode:
 1. Open VScode
 2. create a new file and paste the Coursera code
 3. select one whitespace, right-click and select "change all occurences"
 4. press space
--- save file
-5- compile and run!
+5. save file
+6. compile and run!
