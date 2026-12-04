@@ -530,6 +530,10 @@ public:
         cout << "🌐 Remote access disabled" << endl;
     }
 };
+
+
+
+
 // Device management system for polymorphic operations
 class DeviceManager {
 private:
