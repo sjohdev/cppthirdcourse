@@ -256,8 +256,9 @@ int main() {
     // - Use RTTI to identify specific entity types
     // - Perform type-specific operations using dynamic_cast
     // - Show safe downcasting techniques
-    enhancedInteraction(&(*gameActors[0]));
+    enhancedInteraction(&(*gameActors[0])); // &(*gameActors[0]) is equivalent to gameActors[0].get()
     enhancedInteraction(&(*gameActors[1]));
+    enhancedInteraction(gameActors[0].get());
     
     // Try shared-pointer implementation of enhancedInteraction function: 
     // Transfer PLayer from vector to shared_pointer
@@ -272,7 +273,7 @@ int main() {
     // Following line results in a crash because the unique_pointer 
     // that gameActors[0] contains has been deallocated due to move(gameActors[0])
     // to shared pointer above
-    enhancedInteraction(&(*gameActors[0]));
+    //enhancedInteraction(&(*gameActors[0]));
     
     // TODO: Create game event system
     // Requirements:
