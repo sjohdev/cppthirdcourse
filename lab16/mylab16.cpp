@@ -1,5 +1,6 @@
 #include <iostream>
 #include <vector>
+#include <array> // Modded
 #include <memory>
 #include <string>
 #include <map>
@@ -42,9 +43,37 @@ using namespace std;
     class NormalizationStage : public IProcessorStage /* TODO: Add inheritance */ {
     private:
     // TODO: Add normalization-specific members
-    
+        int priority;
     public:
-    // TODO: Constructor and implementations
+        
+        // TODO: Constructor and implementations
+        NormalizationStage(int prio) : priority(prio) {}
+        
+        virtual string process(const string& input) {
+            string resultStr;
+            if (canProcess(input)) {
+                for (const char element : input) {
+                    // Process each character
+                    cout << "Normalizing each character in string" << endl;
+                }
+            }
+            return resultStr;
+        }
+        
+        virtual bool canProcess(const string& input) const {
+            if (input.empty()) {
+                return false;
+            }
+            return true;
+        }
+        
+        virtual string getStageType() const {
+            return "Normalization";
+        }
+        
+        virtual int getPriority() const {
+            return priority;
+        }
     };
     
     // TODO: Implement EncodingConverter  
@@ -52,12 +81,62 @@ using namespace std;
     // - Inherit from IDataConverter
     // - Handle text encoding conversions
     
-    class EncodingConverter : public IDataConverter /* TODO: Add inheritance */ {
+    class EncodingConverter : public IDataConverter, public IProcessorStage /* TODO: Add inheritance */ {
     private:
     // TODO: Add encoding-specific members
-    
+        int priority;
+        string sourceFormat;
+        string destFormat;
+        array<string, 3> supportedFormats = {"MP3", "WAV", "AAC"};
     public:
-    // TODO: Constructor and implementations
+        // TODO: Constructor and implementations
+        EncodingConverter(string encoding1, string encoding2, int prio)
+         : sourceFormat(encoding1), destFormat(encoding2), priority(prio) {}
+        
+        virtual string convert(const string& input) {
+            if (canConvert(sourceFormat, destFormat)) {
+                cout << "\nConverting Encoding of input" << endl;
+                return input;
+            }
+            cout << "\nCannot convert: incompatible formats!!!" << endl;
+            return {};
+        }
+        
+        virtual string getSourceFormat() const {
+            return sourceFormat;
+        }
+        virtual string getDestinationFormat() const {
+            return destFormat;
+        }
+        
+        virtual bool canConvert(const string& fromFormat, const string& toFormat) const {
+            bool toFound = false;
+            bool fromFound = false;
+            //cout << "Input formats: " << endl;
+            //cout << fromFormat << ", " << toFormat << endl;
+            for (const string& format : supportedFormats) {
+                //cout << "Checking for format: " << format << endl;
+                toFound = toFound || (format == toFormat);
+                fromFound = fromFound || (format == fromFormat);
+            }
+            return (toFound && fromFound);
+        }
+        
+        virtual string process(const string& input) {
+            return convert(input);
+        }
+        
+        virtual bool canProcess(const string& input) const {
+            return canConvert(sourceFormat, destFormat);
+        }
+        
+        virtual string getStageType() const {
+            return "Encoding Converter";
+        }
+        
+        virtual int getPriority() const {
+            return priority;
+        }
     };
     
     // TODO: Implement ProcessingPipeline class
@@ -72,11 +151,34 @@ using namespace std;
         vector<unique_ptr<IProcessorStage>> stages;
     
     public:
+        ProcessingPipeline() {}
     // TODO: Methods for pipeline management
-    // void addStage(unique_ptr<IProcessorStage> stage);
-    // void removeStage(const string& stageType);
-    // string processData(const string& input);
-    // void displayPipeline() const;
+    void addStage(unique_ptr<IProcessorStage> stage) {
+        // make sure unquePtr points to object: 
+        if (!stage) {
+            cout << "Error: input stage is empty, cannot add to pipeline. " << endl;
+            return;
+        }
+        // std::move is required for unique_pointers: 
+        stages.push_back(move(stage));
+        
+    }
+    void removeStage(const string& stageType) {}
+    string processData(const string& input) {}
+    
+    void displayPipeline() const {
+        if (!stages.empty()) {
+            cout << "\nPipeline stages: " << endl;
+            // stage can also be auto&
+            for (const unique_ptr<IProcessorStage>& stage : stages) {
+                cout << stage->getStageType() << endl;
+                cout << "\t|" << endl;
+            }
+        }   
+        else {
+            cout << "Display Pipeline: Pipeline is empty." << endl;
+        }
+    }
     };
     
     // TODO: Test Processing Pipeline
@@ -163,6 +265,26 @@ int main() {
     cout << "□ Proper virtual destructors" << endl;
     cout << "□ Unambiguous method calls" << endl;
     
+    
+    // Important: you cannot use a unique_ptr variable as parameter 
+    // (probably because the method tries to copy the pointer) 
+    // => use literals as parameter instead:   
+    // The following line will make pipeline.addStage crash so its commented out:
+    //unique_ptr<IProcessorStage> normPtr = make_unique<NormalizationStage>(1);
+    
+    // Testing polymorphism with ProcessingPipeline: 
+    ProcessingPipeline pipeline;
+    pipeline.addStage(make_unique<NormalizationStage>(1));
+    pipeline.displayPipeline();
+    pipeline.addStage(make_unique<EncodingConverter>("MP3", "WAV", 3));
+    pipeline.displayPipeline();
+    
+    // Testing EncodingCOnverter: 
+    EncodingConverter myConver = EncodingConverter("MP3", "WAV", 1);
+    string myconvertedStr = myConver.convert("myInputStr");
+    
+    EncodingConverter myConver2 = EncodingConverter("MP3", "BMP", 1);
+    string myconvertedStr2 = myConver2.convert("myInputStr2");
     return 0;
 }
 
