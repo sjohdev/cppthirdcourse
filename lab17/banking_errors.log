@@ -1,0 +1,15 @@
+[2026-12-07 02:07:18] INFO: Banking system started - comprehensive test session
+[2026-12-07 02:07:18] INFO: Account created: ACC001 with initial balance $800.000000
+[2026-12-07 02:07:18] INFO: Successful withdrawal: $200.000000 from account ACC001. New balance: $600.000000
+[2026-12-07 02:07:18] INFO: Successful withdrawal: $300.000000 from account ACC001. New balance: $300.000000
+[2026-12-07 02:07:18] ERROR 1001: Insufficient funds: requested $400.000000, available $300.000000 | Context: Account: ACC001, Attempted amount: $400.000000
+[2026-12-07 02:07:18] INFO: Successful withdrawal: $300.000000 from account ACC001. New balance: $0.000000
+[2026-12-07 02:07:18] WARNING: Partial withdrawal recovery successful: $300.000000 instead of $400.000000
+[2026-12-07 02:07:18] ERROR 1001: Insufficient funds: requested $600.000000, available $0.000000 | Context: Account: ACC001, Attempted amount: $600.000000
+[2026-12-07 02:07:18] ERROR 1001: Insufficient funds: requested $100.000000, available $0.000000 | Context: Account: ACC001, Attempted amount: $100.000000
+[2026-12-07 02:07:18] INFO: Account created: ACC999 with initial balance $500.000000
+[2026-12-07 02:07:18] INFO: Deposit: $150.000000 to account ACC999
+[2026-12-07 02:07:18] ERROR 1002: Invalid account: Account ACC999 is deactivated | Context: Account: ACC999, Attempted amount: $100.000000
+[2026-12-07 02:07:18] WARNING: Account reactivated: ACC999
+[2026-12-07 02:07:18] INFO: Successful withdrawal: $100.000000 from account ACC999. New balance: $550.000000
+[2026-12-07 02:07:18] INFO: Banking system test session completed
