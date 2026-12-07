@@ -117,31 +117,31 @@ public:
     }
     
     void write(const string& data) override {
-    if (!isOpen) {
-    throw runtime_error("Writer is closed");
-    }
-    buffer << data << endl;
-    bytesWritten += data.length() + 1; // +1 for newline
-    cout << "Written to buffer: " << data.substr(0, 50) 
-     << (data.length() > 50 ? "..." : "") << endl;
-    }
-    
-    void flush() override {
-    if (!isOpen) {
-    throw runtime_error("Writer is closed");
-    }
-    cout << "Flushing " << bytesWritten << " bytes to " << filePath << endl;
-    // In real implementation, write buffer to actual file
-    cout << "Buffer contents:" << endl;
-    cout << buffer.str() << endl;
+        if (!isOpen) {
+            throw runtime_error("Writer is closed");
+        }
+        buffer << data << endl;
+        bytesWritten += data.length() + 1; // +1 for newline
+        cout << "Written to buffer: " << data.substr(0, 50) 
+         << (data.length() > 50 ? "..." : "") << endl;
+        }
+        
+        void flush() override {
+        if (!isOpen) {
+            throw runtime_error("Writer is closed");
+        }
+        cout << "Flushing " << bytesWritten << " bytes to " << filePath << endl;
+        // In real implementation, write buffer to actual file
+        cout << "Buffer contents:" << endl;
+        cout << buffer.str() << endl;
     }
     
     void close() override {
-    if (isOpen) {
-    flush();
-    isOpen = false;
-    cout << "FileDataWriter closed: " << filePath << endl;
-    }
+        if (isOpen) {
+            flush();
+            isOpen = false;
+            cout << "FileDataWriter closed: " << filePath << endl;
+        }
     }
     
     string getDataDestination() const override {
