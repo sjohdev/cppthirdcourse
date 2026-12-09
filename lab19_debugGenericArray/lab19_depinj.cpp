@@ -2,6 +2,36 @@
 #include <vector>
 #include <memory>
 #include <string>
+
+/*
+    Key Points
+    - Strategic breakpoint placement and variable inspection are essential debugging skills
+
+    - Comprehensive test suites should cover normal cases, edge cases, and error conditions
+
+    - Dependency injection dramatically improves code testability and maintainability
+
+    - Mock objects enable isolated testing of individual components
+
+    - Exception testing validates error handling and system resilience
+
+    - Test organization with sections and descriptive names improves maintainability
+
+
+    Common Mistakes to Avoid
+    - Setting too many breakpoints, making debugging sessions unwieldy
+
+    - Testing only happy-path scenarios while ignoring edge cases and errors
+
+    - Writing tests that are too tightly coupled to implementation details
+
+    - Comparing floating-point numbers for exact equality without epsilon values
+
+    - Creating god classes that are difficult to test in isolation
+
+    - Not using mock objects to isolate units under test
+*/
+
 // Abstract interfaces for dependency injection
 class InterestRateProvider {
 public:
@@ -78,8 +108,8 @@ public:
     FinancialCalculator(
         std::shared_ptr<InterestRateProvider> rateProvider,
         std::shared_ptr<CalculationLogger> logger,
-        std::shared_ptr<ValidationService> validator
-    ) : rateProvider(rateProvider), logger(logger), validator(validator), calculationCount(0) {}    
+        std::shared_ptr<ValidationService> validator)
+         : rateProvider(rateProvider), logger(logger), validator(validator), calculationCount(0) {}    
     double calculateCompoundInterest(double principal, int years) {
         try {
             validator->validatePositive(principal, "Principal");
@@ -92,10 +122,11 @@ public:
             }            
             double interest = result - principal;
             logger->logCalculation("Compound Interest (rate: " + 
-                                 std::to_string(currentRate * 100) + "%)", interest);            
+                         std::to_string(currentRate * 100) + "%)", interest);            
             return interest;            
         } catch (const std::exception& e) {
-            logger->logError("Compound interest calculation failed: " + std::string(e.what()));
+            logger->logError("Compound interest calculation failed: " 
+                + std::string(e.what()));
             throw;
         }
     }    
@@ -164,7 +195,8 @@ int main() {
     } catch (const std::exception& e) {
         std::cout << "Calculation error: " << e.what() << std::endl;
     }    
-    std::cout << "Calculations performed: " << calculator.getCalculationCount() << std::endl;    
+    std::cout << "Calculations performed: " << calculator.getCalculationCount() 
+        << std::endl;    
     // Testing configuration with mocks
     std::cout << "\n=== Testing with Mocks ===" << std::endl;    
     auto mockRate = std::make_shared<MockRateProvider>(0.10); // 10% fixed rate
