@@ -74,8 +74,8 @@ public:
     virtual string getDisplayInfo() const = 0;
     
     // TODO: Regular virtual functions
-    virtual void checkout() { }
-    virtual void returnItem() { }
+    virtual void checkout() { isAvailable = false; }
+    virtual void returnItem() { isAvailable = true; }
     
     // TODO: Non-virtual functions
     string getId() const { return id; }
@@ -168,11 +168,13 @@ private:
     vector<unique_ptr<Item>> items;
     string libraryName;
     int maxItems;
+    int checkedOutItems;
+    int availableItems;
     
 public:
     // TODO: Constructor
     Library(const string& name, int capacity = 1000)
-        : libraryName(name), maxItems(capacity) 
+        : libraryName(name), maxItems(capacity), checkedOutItems(0), availableItems(0)
     {
         items.reserve(capacity);
     }
@@ -182,7 +184,9 @@ public:
         // make sure item is not pointing to nullptr
         if (item) {
             // add item to vector
+            item->returnItem();
             items.push_back(move(item)); 
+            availableItems++;
         }
     }
     
@@ -209,16 +213,73 @@ public:
         }
         return matches;
     }
-    // bool checkoutItem(const string& id) { }
-    // bool returnItem(const string& id) { }
-    // vector<Item*> getAvailableItems() const { }
-    // vector<Item*> getCheckedOutItems() const { }
+    
+    bool checkoutItem(const string& id) { 
+        Item* item = findItemById(id);
+        if (item == nullptr) {
+            return false;
+        }
+        item->checkout();
+        checkedOutItems++;
+        availableItems--;
+        return true;
+    }
+    
+    bool returnItem(const string& id) { 
+        Item* item = findItemById(id);
+        if (item == nullptr) {
+            return false;
+        }
+        item->returnItem();
+        availableItems++;
+        checkedOutItems--;
+        return true;
+    }
+    
+    vector<Item*> getAvailableItems() const { 
+        vector<Item*> availableItems;
+        availableItems.reserve(6);
+        for (const auto& item : items) {
+            if (item->getIsAvailable()) {
+                availableItems.push_back(item.get());
+            }
+        }
+        if (availableItems.size() == 0) {
+            cout << "No available items" << endl;
+        }
+        return availableItems;
+    }
+    
+    vector<Item*> getCheckedOutItems() const { 
+        vector<Item*> checkedItems;
+        checkedItems.reserve(6);
+        for (const auto& item : items) {
+            if (!(item->getIsAvailable())) {
+                checkedItems.push_back(item.get());
+            }
+        }
+        if (checkedItems.size() == 0) {
+            cout << "No checkedOut items" << endl;
+        }
+        return checkedItems;
+    }
     
     // TODO: Statistics and reporting
-    // size_t getTotalItems() const { return items.size(); }
-    // size_t getAvailableCount() const { }
-    // size_t getCheckedOutCount() const { }
-    // double calculateTotalLateFees(int daysLate) const { }
+    size_t getTotalItems() const { return items.size(); }
+    
+    size_t getAvailableCount() const { return availableItems; }
+    
+    size_t getCheckedOutCount() const { return checkedOutItems; }
+    
+    double calculateTotalLateFees(int daysLate) const { 
+        double lateFees = 0;
+        for (const auto& item : items) {
+            if (!(item->getIsAvailable())) {
+                lateFees += item->calculateLateFee(daysLate);
+            }
+        }
+        return lateFees;
+    }
 };
 
 // ========================================
