@@ -594,48 +594,48 @@ public:
     }
     
     string processData(const string& input) {
-    cout << "\n=== Processing Pipeline Started ===" << endl;
-    cout << "Input: \"" << input << "\"" << endl;
-    
-    string currentData = input;
-    
-    // Process through all stages
-    for (const auto& stage : stages) {
-    try {
-    currentData = stage->process(currentData);
-    } catch (const exception& e) {
-    cout << "Error in " << stage->getStageType() << ": " << e.what() << endl;
-    throw;
-    }
-    }
-    
-    // Apply converters
-    for (const auto& converter : converters) {
-    try {
-    currentData = converter->convert(currentData);
-    } catch (const exception& e) {
-    cout << "Conversion error: " << e.what() << endl;
-    throw;
-    }
-    }
-    
-    cout << "Final output: \"" << currentData << "\"" << endl;
-    cout << "=== Processing Pipeline Completed ===" << endl;
-    return currentData;
+        cout << "\n=== Processing Pipeline Started ===" << endl;
+        cout << "Input: \"" << input << "\"" << endl;
+        
+        string currentData = input;
+        
+        // Process through all stages
+        for (const auto& stage : stages) {
+            try {
+                currentData = stage->process(currentData);
+            } catch (const exception& e) {
+                cout << "Error in " << stage->getStageType() << ": " << e.what() << endl;
+                throw;
+            }
+        }
+        
+        // Apply converters
+        for (const auto& converter : converters) {
+            try {
+                currentData = converter->convert(currentData);
+            } catch (const exception& e) {
+                cout << "Conversion error: " << e.what() << endl;
+                throw;
+            }
+        }
+        
+        cout << "Final output: \"" << currentData << "\"" << endl;
+        cout << "=== Processing Pipeline Completed ===" << endl;
+        return currentData;
     }
     
     void displayPipeline() const {
-    cout << "\n--- Pipeline Configuration ---" << endl;
-    cout << "Processing Stages (" << stages.size() << "):" << endl;
-    for (const auto& stage : stages) {
-    cout << "  " << stage->getPriority() << ". " << stage->getStageType() << endl;
-    }
+        cout << "\n--- Pipeline Configuration ---" << endl;
+        cout << "Processing Stages (" << stages.size() << "):" << endl;
+        for (const auto& stage : stages) {
+            cout << "  " << stage->getPriority() << ". " << stage->getStageType() << endl;
+        }
     
-    cout << "Data Converters (" << converters.size() << "):" << endl;
-    for (const auto& converter : converters) {
-    cout << "  " << converter->getSourceFormat() 
-     << " -> " << converter->getDestinationFormat() << endl;
-    }
+        cout << "Data Converters (" << converters.size() << "):" << endl;
+        for (const auto& converter : converters) {
+            cout << "  " << converter->getSourceFormat() 
+             << " -> " << converter->getDestinationFormat() << endl;
+        }
     }
 };
 
