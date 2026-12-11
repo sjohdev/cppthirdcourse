@@ -1,4 +1,5 @@
 #include <iostream>
+#include <vector>
 #include <gtest/gtest.h>
 
 import LibMan;
@@ -63,10 +64,43 @@ TEST(LibManagerTests, ManagerTests) {
     EXPECT_EQ(libMan.getAvailableCount(), nbrOfBooks);
     EXPECT_EQ(libMan.getCheckedOutCount(), checkedOut);
     
-    // Test : checkout book2: 
+    // Test : find-functions: 
+    Item* itemPtr = libMan.findItemById(id);
+    EXPECT_EQ(itemPtr->getId(), id);
     
-    //EXPECT_TRUE(libMan.checkoutItem(id2));
+    itemPtr = libMan.findItemById("C01");
+    EXPECT_EQ(itemPtr, nullptr);
     
+    size_t numItems = 1;
+    std::vector<Item*> items = libMan.findItemsByTitle("2nd");
+    EXPECT_EQ(items.size(), numItems);
+    std::cout << "Found: " << numItems << " items." << std::endl;
+    
+    numItems = 2;
+    std::vector<Item*> items2 = libMan.findItemsByTitle("Title");
+    EXPECT_EQ(items2.size(), numItems);
+    std::cout << "Found: " << numItems << " items." << std::endl;
+    
+    numItems = 0;
+    std::vector<Item*> items3 = libMan.findItemsByTitle("Lord of The Rings");
+    EXPECT_EQ(items3.size(), numItems);
+    std::cout << "Found: " << numItems << " items." << std::endl;
+    
+    EXPECT_TRUE(libMan.checkoutItem(id2));
+    nbrOfBooks = 2;
+    checkedOut = 1;
+    size_t numAvailable = 1;
+    EXPECT_EQ(libMan.getTotalItems(), nbrOfBooks);
+    EXPECT_EQ(libMan.getAvailableCount(), numAvailable);
+    EXPECT_EQ(libMan.getCheckedOutCount(), checkedOut);
+    
+    EXPECT_TRUE(libMan.returnItem(id2));
+    nbrOfBooks = 2;
+    checkedOut = 0;
+    numAvailable = 2;
+    EXPECT_EQ(libMan.getTotalItems(), nbrOfBooks);
+    EXPECT_EQ(libMan.getAvailableCount(), numAvailable);
+    EXPECT_EQ(libMan.getCheckedOutCount(), checkedOut);
     
     /*double result = calculator.calculateCompoundInterest(100.0, 3);
     

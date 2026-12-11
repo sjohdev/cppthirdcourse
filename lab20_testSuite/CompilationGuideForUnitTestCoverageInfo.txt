@@ -1,0 +1,19 @@
+# -----------------------------------------------------------------
+# Compile with modules
+# -----------------------------------------------------------------
+g++ -std=c++20 -fmodules -c moduleName.cppm
+g++ -std=c++20 -fmodules -c moduleName_impl.cpp
+g++ -std=c++20 -fmodules -c mainName.cpp
+g++ moduleName.o moduleName_impl.o mainName.o -o progName
+
+When compiling Google tests: 
+g++ -lgtest moduleName.o moduleName_impl.o mainTestName.o -o testName
+
+When evaluating unit test (gtest) code coverage with gcov: 
+g++ -std=c++20 -fmodules -fprofile-arcs -ftest-coverage -c moduleName.cppm 
+g++ -std=c++20 -fmodules -fprofile-arcs -ftest-coverage -c moduleName_impl.cpp 
+g++ -std=c++20 -fmodules -fprofile-arcs -ftest-coverage -c tests.cpp 
+g++ -lgtest --coverage -O0 *.o -o my_tests
+./my_tests
+gcov -b -c moduleName.cppm
+

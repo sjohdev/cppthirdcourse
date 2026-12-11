@@ -1,0 +1,266 @@
+        -:    0:Source:libmanager.cppm
+        -:    0:Graph:libmanager.gcno
+        -:    0:Data:libmanager.gcda
+        -:    0:Runs:6
+        -:    1:module;
+        -:    2:
+        -:    3:#include <iostream>
+        -:    4:#include <vector>
+        -:    5:#include <string>
+        -:    6:#include <memory>
+        -:    7:#include <algorithm>
+        -:    8:#include <stdexcept>
+        -:    9:#include <chrono>
+        -:   10:#include <fstream>
+        -:   11:
+        -:   12:/*
+        -:   13:// Simple testing framework - no external libraries needed
+        -:   14:#include <cassert>
+        -:   15:#include <functional>
+        -:   16:#include <vector>
+        -:   17:#include <string>
+        -:   18:*/
+        -:   19:
+        -:   20:export module LibMan;
+        -:   21:
+        -:   22:using namespace std;
+        -:   23:
+        -:   24:export class Item {
+        -:   25:protected:
+        -:   26:    // TODO: Add protected members
+        -:   27:    string title;
+        -:   28:    string id;
+        -:   29:    bool isAvailable;
+        -:   30:    int year;
+        -:   31:    
+        -:   32:public:
+        -:   33:    // TODO: Constructor
+       18:   34:    Item(const string& itemTitle, const string& itemId, int publicationYear)
+       18:   35:        : title(itemTitle), id(itemId), year(publicationYear) {
+       18:   36:        isAvailable = true;
+       18:   37:    }
+        -:   38:    
+        -:   39:    // TODO: Virtual destructor
+    #####:   40:    virtual ~Item() = default;
+------------------
+_ZNW6LibMan4ItemD0Ev:
+    #####:   40:    virtual ~Item() = default;
+------------------
+_ZNW6LibMan4ItemD2Ev:
+    #####:   40:    virtual ~Item() = default;
+------------------
+        -:   41:    
+        -:   42:    // TODO: Pure virtual functions
+        -:   43:    virtual string getType() const = 0;
+        -:   44:    virtual double calculateLateFee(int daysLate) const = 0;
+        -:   45:    virtual string getDisplayInfo() const = 0;
+        -:   46:    
+        -:   47:    // TODO: Regular virtual functions
+        4:   48:    virtual void checkout() { isAvailable = false; }
+       13:   49:    virtual void returnItem() { isAvailable = true; }
+        -:   50:    
+        -:   51:    // TODO: Non-virtual functions
+       34:   52:    string getId() const { return id; }
+       36:   53:    string getTitle() const { return title; }
+    #####:   54:    bool getIsAvailable() const { return isAvailable; }
+    #####:   55:    int getYear() const { return year; }
+        -:   56:};
+        -:   57:
+        -:   58:// TODO: Define Book class inheriting from Item
+        -:   59:export class Book : public Item /* TODO: Add inheritance */ {
+        -:   60:private:
+        -:   61:    // TODO: Add book-specific members
+        -:   62:    string author;
+        -:   63:    string isbn;
+        -:   64:    int pages;
+        -:   65:    
+        -:   66:public:
+        -:   67:    // TODO: Constructor
+       18:   68:    Book(const string& title, const string& id, int year, 
+        -:   69:    const string& bookAuthor, const string& bookIsbn, int pageCount) 
+       18:   70:        : Item(title, id, year), author(bookAuthor), isbn(bookIsbn), pages(pageCount) {}
+        -:   71:    
+        -:   72:    // TODO: Override pure virtual functions
+       18:   73:    string getType() const override { return "Book"; }
+    #####:   74:    double calculateLateFee(int daysLate) const override { 
+    #####:   75:        return (static_cast<double>(daysLate) * 50.0); 
+        -:   76:    }
+        6:   77:    string getDisplayInfo() const override { 
+        6:   78:        return ("Book: " + title 
+       18:   79:            + "\nAuthor: " + author);
+        -:   80:    }
+        -:   81:    
+        -:   82:    // TODO: Book-specific methods
+        6:   83:    string getAuthor() const { return author; }
+        6:   84:    string getIsbn() const { return isbn; }
+        6:   85:    int getPages() const { return pages; }
+        -:   86:};
+        -:   87:
+        -:   88:// TODO: Define Magazine class inheriting from Item
+        -:   89:export class Magazine : public Item /* TODO: Add inheritance */ {
+        -:   90:private:
+        -:   91:    // TODO: Add magazine-specific members
+        -:   92:    int issueNumber;
+        -:   93:    string month;
+        -:   94:    
+        -:   95:public:
+        -:   96:    // TODO: Constructor and method implementations
+    #####:   97:    Magazine(const string& title, const string& id, int year, 
+        -:   98:        string& month, int number)
+    #####:   99:        : Item(title, id, year), month(month), issueNumber(number) {}
+        -:  100:        
+    #####:  101:    string getType() const override { return "Magazine"; }
+        -:  102:    
+    #####:  103:    double calculateLateFee(int daysLate) const override { 
+    #####:  104:        return (static_cast<double>(daysLate) * 50.0);
+        -:  105:    }
+    #####:  106:    string getDisplayInfo() const override { 
+    #####:  107:        return ("Magazine: " + month);
+        -:  108:    }
+        -:  109:};
+        -:  110:
+        -:  111:// TODO: Define DVD class inheriting from Item
+        -:  112:export class DVD : public Item /* TODO: Add inheritance */ {
+        -:  113:private:
+        -:  114:    // TODO: Add DVD-specific members
+        -:  115:    string director;
+        -:  116:    int duration; // in minutes
+        -:  117:    string rating;
+        -:  118:    
+        -:  119:public:
+        -:  120:    // TODO: Constructor and method implementations
+    #####:  121:    DVD(const string& title, const string& id, int year, 
+        -:  122:        string& director, int dur, string& rating)
+    #####:  123:        : Item(title, id, year), director(director), duration(dur), rating(rating) {}
+        -:  124:        
+    #####:  125:    string getType() const override { return "DVD"; }
+        -:  126:    
+    #####:  127:    double calculateLateFee(int daysLate) const override { 
+    #####:  128:        return (static_cast<double>(daysLate) * 100.0);
+        -:  129:    }
+    #####:  130:    string getDisplayInfo() const override { 
+    #####:  131:        return ("DVD: " + title + "\ndirector: " + director + "\nrating: " + rating);
+        -:  132:    }
+        -:  133:};
+        -:  134:
+        -:  135:// TODO: Define Library class to manage items
+        -:  136:export class Library {
+        -:  137:private:
+        -:  138:    // TODO: Add private members
+        -:  139:    vector<unique_ptr<Item>> items;
+        -:  140:    string libraryName;
+        -:  141:    int maxItems;
+        -:  142:    int checkedOutItems;
+        -:  143:    int availableItems;
+        -:  144:    
+        -:  145:public:
+        -:  146:    // TODO: Constructor
+        6:  147:    Library(const string& name, int capacity = 1000)
+        6:  148:        : libraryName(name), maxItems(capacity), checkedOutItems(0), availableItems(0)
+        -:  149:    {
+        6:  150:        items.reserve(capacity);
+        6:  151:    }
+        -:  152:    
+        -:  153:    // TODO: Core library operations
+       12:  154:    void addItem(unique_ptr<Item>& item) { 
+        -:  155:        // make sure item is not pointing to nullptr
+       12:  156:        if (item) {
+        -:  157:            // add item to vector
+       12:  158:            item->returnItem();
+       24:  159:            items.push_back(move(item)); 
+       12:  160:            availableItems++;
+        -:  161:        }
+       12:  162:    }
+        -:  163:    
+       17:  164:    Item* findItemById(const string& id) { 
+       51:  165:        for (const auto& item : items) {
+       28:  166:            if (item->getId() == id) {
+       11:  167:                return item.get();
+        -:  168:            }
+        -:  169:        }
+        6:  170:        cout << "No item with id '" + id + "' found in Library!" << endl;
+        6:  171:        return nullptr;
+        -:  172:    }
+        -:  173:    
+       18:  174:    vector<Item*> findItemsByTitle(const string& title) { 
+       18:  175:        vector<Item*> matches;
+       18:  176:        matches.reserve(3);
+       72:  177:        for (const auto& item : items) {
+       36:  178:            if ( (item->getTitle()).find(title) != string::npos ) {
+       18:  179:                matches.push_back(item.get());
+        -:  180:            }
+        -:  181:        }
+       18:  182:        if (matches.size() == 0) {
+        6:  183:            cout << "No item with title '" + title + "' found in Library!" << endl;
+        -:  184:        }
+       18:  185:        return matches;
+    =====:  186:    }
+        -:  187:    
+        4:  188:    bool checkoutItem(const string& id) { 
+        4:  189:        Item* item = findItemById(id);
+        4:  190:        if (item == nullptr) {
+    #####:  191:            return false;
+        -:  192:        }
+        4:  193:        item->checkout();
+        4:  194:        checkedOutItems++;
+        4:  195:        availableItems--;
+        4:  196:        return true;
+        -:  197:    }
+        -:  198:    
+        1:  199:    bool returnItem(const string& id) { 
+        1:  200:        Item* item = findItemById(id);
+        1:  201:        if (item == nullptr) {
+    #####:  202:            return false;
+        -:  203:        }
+        1:  204:        item->returnItem();
+        1:  205:        availableItems++;
+        1:  206:        checkedOutItems--;
+        1:  207:        return true;
+        -:  208:    }
+        -:  209:    
+    #####:  210:    vector<Item*> getAvailableItems() const { 
+    #####:  211:        vector<Item*> availableItems;
+    #####:  212:        availableItems.reserve(6);
+    #####:  213:        for (const auto& item : items) {
+    #####:  214:            if (item->getIsAvailable()) {
+    #####:  215:                availableItems.push_back(item.get());
+        -:  216:            }
+        -:  217:        }
+    #####:  218:        if (availableItems.size() == 0) {
+    #####:  219:            cout << "No available items" << endl;
+        -:  220:        }
+    #####:  221:        return availableItems;
+    =====:  222:    }
+        -:  223:    
+    #####:  224:    vector<Item*> getCheckedOutItems() const { 
+    #####:  225:        vector<Item*> checkedItems;
+    #####:  226:        checkedItems.reserve(6);
+    #####:  227:        for (const auto& item : items) {
+    #####:  228:            if (!(item->getIsAvailable())) {
+    #####:  229:                checkedItems.push_back(item.get());
+        -:  230:            }
+        -:  231:        }
+    #####:  232:        if (checkedItems.size() == 0) {
+    #####:  233:            cout << "No checkedOut items" << endl;
+        -:  234:        }
+    #####:  235:        return checkedItems;
+    =====:  236:    }
+        -:  237:    
+        -:  238:    // TODO: Statistics and reporting
+       11:  239:    size_t getTotalItems() const { return items.size(); }
+        -:  240:    
+       11:  241:    size_t getAvailableCount() const { return availableItems; }
+        -:  242:    
+       11:  243:    size_t getCheckedOutCount() const { return checkedOutItems; }
+        -:  244:    
+    #####:  245:    double calculateTotalLateFees(int daysLate) const { 
+    #####:  246:        double lateFees = 0;
+    #####:  247:        for (const auto& item : items) {
+    #####:  248:            if (!(item->getIsAvailable())) {
+    #####:  249:                lateFees += item->calculateLateFee(daysLate);
+        -:  250:            }
+        -:  251:        }
+    #####:  252:        return lateFees;
+        -:  253:    }
+        -:  254:};
+        -:  255:
