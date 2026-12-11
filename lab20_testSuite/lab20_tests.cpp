@@ -1,0 +1,91 @@
+#include <iostream>
+#include <gtest/gtest.h>
+
+import LibMan;
+
+TEST(LibManagerTests, BookTests) {
+
+    // Create object: Book
+    std::string title = "My Book Title";
+    std::string id = "A01";
+    int year = 1958;
+    std::string author = "Aristotle";
+    std::string isbn = "123456";
+    int pages = 256;
+    Book book(title, id, year, author, isbn, pages); 
+    
+    // Test 1: getType
+    EXPECT_TRUE(book.getType() == "Book");
+    
+    // Test 2: 
+    std::string infoStr = "Book: " + title + "\nAuthor: " + author;
+    EXPECT_TRUE(book.getDisplayInfo() == infoStr);
+    std::cout << "DisplayInfo() output:\n" << infoStr << std::endl;
+    
+    // Test 3: Item pure virtual function implementations
+    EXPECT_TRUE(book.getAuthor() == author);
+    EXPECT_TRUE(book.getIsbn() == isbn);
+    EXPECT_TRUE(book.getPages() == pages);
+}
+
+
+TEST(LibManagerTests, ManagerTests) {
+      
+    // Create objects: Book 1 & 2
+    std::string title = "My Book Title";
+    std::string id = "A01";
+    int year = 1958;
+    std::string author = "Aristotle";
+    std::string isbn = "123456";
+    int pages = 256;
+    //auto rateProvider = std::make_shared<MarketRateProvider>(0.05);
+    std::unique_ptr<Item> bookPtr1
+        = std::make_unique<Book>(title, id, year, author, isbn, pages);  
+    
+    std::string title2 = "My 2nd Book Title";
+    std::string id2 = "B02";
+    int year2 = 1966;
+    std::string author2 = "Plato";
+    std::string isbn2 = "987654";
+    int pages2 = 512; 
+    std::unique_ptr<Item> bookPtr2 
+        = std::make_unique<Book>(title2, id2, year2, author2, isbn2, pages2);   
+    
+    // Add books to libraryManager: 
+    Library libMan("MyMan", 100); 
+    libMan.addItem(bookPtr1);
+    libMan.addItem(bookPtr2);
+    
+    // Test 1: 
+    size_t nbrOfBooks = 2;
+    size_t checkedOut = 0;
+    EXPECT_EQ(libMan.getTotalItems(), nbrOfBooks);
+    EXPECT_EQ(libMan.getAvailableCount(), nbrOfBooks);
+    EXPECT_EQ(libMan.getCheckedOutCount(), checkedOut);
+    
+    // Test : checkout book2: 
+    
+    //EXPECT_TRUE(libMan.checkoutItem(id2));
+    
+    
+    /*double result = calculator.calculateCompoundInterest(100.0, 3);
+    
+    // This test fails due to inevitable round-off errors:
+    //EXPECT_DOUBLE_EQ(result, 21.0);
+    
+    // This test will instead pass without errors: 
+    double delta = 0.0001;
+    EXPECT_TRUE((result > 21.0 - delta) && (result < 21.0 + delta));
+    
+    // portfolio sum test: 
+    std::array<double, 2> investments = {50, 80};
+    double result2 = calculator.calculatePortfolioValue(investments);
+    EXPECT_TRUE((result2 > 130.0 - delta) && (result2 < 130.0 + delta));
+    */
+}
+
+int main(int argc, char **argv) {
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+}
+

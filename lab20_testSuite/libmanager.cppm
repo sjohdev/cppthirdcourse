@@ -151,7 +151,7 @@ public:
     }
     
     // TODO: Core library operations
-    void addItem(unique_ptr<Item> item) { 
+    void addItem(unique_ptr<Item>& item) { 
         // make sure item is not pointing to nullptr
         if (item) {
             // add item to vector
@@ -175,7 +175,7 @@ public:
         vector<Item*> matches;
         matches.reserve(3);
         for (const auto& item : items) {
-            if (item->getTitle() == title) {
+            if ( (item->getTitle()).find(title) != string::npos ) {
                 matches.push_back(item.get());
             }
         }
